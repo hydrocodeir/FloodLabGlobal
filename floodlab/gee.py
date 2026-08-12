@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 import ee
+import requests
 
 from .config import (
     ANALYSIS_SCALE_M,
@@ -633,3 +634,45 @@ def geotiff_download_url(
             "filePerBand": False,
         }
     )
+
+
+def geotiff_download(
+    image: ee.Image,
+    area: ee.Geometry,
+    name: str,
+    scale: int,
+    max_bytes: int = 40 * 1024 * 1024,
+) -> bytes:
+    """Generate and retrieve a small Earth Engine GeoTIFF ZIP.
+
+    Retrieving the signed URL on the server lets the app surface Earth Engine
+    errors before presenting a native Streamlit download button to the user.
+    """
+    url = geotiff_download_url(image, area, name, scale)
+    try:
+        with requests.get(url, stream=True, timeout=(20, 300)) as response:
+            response.raise_for_status()
+            payload = bytearray()
+            for chunk in response.iter_content(chunk_size=1024 * 1024):
+                if not chunk:
+                    continue
+                payload.extend(chunk)
+                if len(payload) > max_bytes:
+                    raise ValueError(
+                        "The generated GeoTIFF exceeds the direct-download safety limit. "
+                        "Increase the pixel size or select a smaller administrative unit."
+                    )
+    except requests.RequestException as exc:
+        detail = ""
+        response = getattr(exc, "response", None)
+        if response is not None:
+            detail = response.text.strip().replace("\n", " ")[:500]
+        message = "Earth Engine could not generate the GeoTIFF"
+        if detail:
+            message = f"{message}: {detail}"
+        raise RuntimeError(message) from exc
+
+    data = bytes(payload)
+    if not data.startswith(b"PK"):
+        raise RuntimeError("Earth Engine returned an invalid GeoTIFF ZIP response.")
+    return data

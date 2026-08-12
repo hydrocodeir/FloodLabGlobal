@@ -26,7 +26,7 @@ The app does not label its output “risk” because it has no calibrated vulner
 - ±1 dB inundation-threshold sensitivity and optional ±20% one-at-a-time weight sensitivity;
 - GHSL P2023A 2025 population projection at 100 m;
 - independent ROC–AUC validation with bootstrap CI, F1 and confusion matrix;
-- interactive maps, provenance, summary CSV and clipped GeoTIFF downloads.
+- interactive maps, provenance, summary CSV and validated, server-retrieved GeoTIFF ZIP downloads.
 
 FAO GAUL is used for administrative geometry. It does **not** contain a gridded population-count band. GHSL is therefore used for spatial exposure rather than assigning non-spatial FAO national totals to pixels.
 
