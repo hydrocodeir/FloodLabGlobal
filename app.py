@@ -652,14 +652,15 @@ exposure = analysis["exposure"]
 total_land = sum(analysis["class_areas"].values())
 high_area = analysis["class_areas"][4] + analysis["class_areas"][5]
 
-results_view = st.segmented_control(
-    "Results view",
-    ["Overview", "Interactive map", "Validation", "Data & exports", "Method & provenance"],
-    default="Overview",
-    key="results_view",
-    label_visibility="collapsed",
-    width="stretch",
-)
+with st.container(key="results_navigation"):
+    results_view = st.segmented_control(
+        "Results view",
+        ["Overview", "Interactive map", "Validation", "Data & exports", "Method & provenance"],
+        default="Overview",
+        key="results_view",
+        label_visibility="collapsed",
+        width="stretch",
+    )
 
 if results_view != "Interactive map":
     st.markdown(f"### {analysis['region_label']} · analysis snapshot")
@@ -750,9 +751,12 @@ if results_view == "Interactive map":
         """
         <style>
         .block-container {padding-top:.35rem;padding-bottom:0}
-        div[data-testid="stCustomComponentV1"] iframe {
-          height:calc(100vh - 12rem) !important;
-          min-height:420px;
+        .st-key-results_navigation {
+          position:sticky;
+          top:.25rem;
+          z-index:10000;
+          padding:.2rem 0 .35rem;
+          background:rgba(244,248,251,.97);
         }
         </style>
         """,
