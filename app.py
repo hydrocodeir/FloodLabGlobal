@@ -271,7 +271,6 @@ def render_intro_header(container) -> None:
           across worldwide national and subnational boundaries—without conflating susceptibility,
           hazard and risk.</p>
         </div>
-        <div class="hero-badge">Scientific screening · v1.1</div>
       </div>
     </div>
     """,
