@@ -751,8 +751,7 @@ if results_view == "Interactive map":
         <style>
         .block-container {padding-top:.35rem;padding-bottom:0}
         .st-key-results_navigation {
-          position:sticky;
-          top:.25rem;
+          position:relative;
           z-index:10000;
           padding:.2rem 0 .35rem;
           background:rgba(244,248,251,.97);
